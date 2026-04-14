@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Gajahmada — Mie Ayam Pangsit Sejak 1987</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Caveat:wght@400..700&family=JetBrains+Mono:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2E7CE;
+    --paper-2:#EADFC2;
+    --paper-3:#E1D3AE;
+    --ink:#1A130B;
+    --ink-soft:#3A2A1A;
+    --broth:#7C1F18;        /* mie ayam kecap red */
+    --broth-deep:#4F1410;
+    --turmeric:#D9A41A;     /* kunyit */
+    --scallion:#3A6B2C;     /* daun bawang */
+    --chili:#C8401C;
+    --cream:#FAF4DF;
+    --shadow: 0 1px 0 rgba(26,19,11,.08), 0 12px 28px -12px rgba(79,20,16,.25);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);}
+  body{
+    font-family:"Newsreader", Georgia, serif;
+    font-size:17px; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(rgba(26,19,11,.07) 1px, transparent 1px),
+      radial-gradient(rgba(124,31,24,.05) 1px, transparent 1px),
+      linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+    background-size: 3px 3px, 7px 7px, 100% 100%;
+    background-position: 0 0, 1px 1px, 0 0;
+    overflow-x:hidden;
+  }
+  /* paper grain overlay */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:50;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.07  0 0 0 0 0.04  0 0 0 0.18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode:multiply; opacity:.55;
+  }
+  /* faint vignette */
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:51;
+    background:radial-gradient(120% 80% at 50% 0%, transparent 50%, rgba(40,18,8,.18) 100%);
+  }
+
+  ::selection{background:var(--broth); color:var(--cream);}
+
+  .wrap{max-width:1280px; margin:0 auto; padding:28px 40px;}
+  @media (max-width:720px){ .wrap{padding:20px 18px;} }
+
+  /* ───── Top bar ───── */
+  .top{
+    display:flex; align-items:center; justify-content:space-between;
+    border-bottom:1.5px solid var(--ink); padding-bottom:14px;
+    font-family:"JetBrains Mono", monospace; font-size:12px; letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  .top .lockup{display:flex; gap:10px; align-items:baseline;}
+  .top .dot{width:8px; height:8px; background:var(--broth); border-radius:50%; display:inline-block; transform:translateY(-1px);}
+  .top nav{display:flex; gap:22px;}
+  .top nav a{color:var(--ink); text-decoration:none; position:relative;}
+  .top nav a:hover{color:var(--broth);}
+  .top nav a:hover::after{content:""; position:absolute; left:0; right:0; bottom:-4px; height:1px; background:var(--broth);}
+  .top .meta{display:flex; gap:18px; align-items:center;}
+  .pill{
+    border:1px solid var(--ink); padding:4px 10px; border-radius:999px;
+    background:var(--paper);
+  }
+  .live::before{
+    content:""; display:inline-block; width:7px; height:7px; border-radius:50%;
+    background:var(--scallion); margin-right:8px;
+    box-shadow:0 0 0 0 rgba(58,107,44,.6); animation:pulse 1.6s infinite;
+    vertical-align:middle;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(58,107,44,.6);}
+    70%{box-shadow:0 0 0 8px rgba(58,107,44,0);}
+    100%{box-shadow:0 0 0 0 rgba(58,107,44,0);}
+  }
+
+  /* ───── Hero ───── */
+  .hero{
+    position:relative;
+    padding:48px 0 24px;
+    border-bottom:1.5px solid var(--ink);
+  }
+  .hero .kicker{
+    font-family:"JetBrains Mono", monospace; font-size:12px; letter-spacing:.22em;
+    text-transform:uppercase; color:var(--broth);
+    display:flex; gap:14px; align-items:center;
+  }
+  .hero .kicker span:nth-child(2){color:var(--ink-soft);}
+  .hero h1{
+    font-family:"Fraunces", serif;
+    font-weight:400;
+    font-variation-settings:"opsz" 144, "SOFT" 50;
+    font-size: clamp(72px, 14vw, 220px);
+    line-height:.86;
+    letter-spacing:-.04em;
+    margin:18px 0 0;
+    color:var(--ink);
+  }
+  .hero h1 .ital{
+    font-style:italic; font-weight:300; color:var(--broth);
+    font-variation-settings:"opsz" 144, "SOFT" 100;
+  }
+  .hero h1 .small{
+    display:block; font-size:.18em; letter-spacing:.05em;
+    font-style:italic; font-weight:300; color:var(--ink-soft);
+    margin-top:.2em;
+  }
+
+  .hero .row{
+    display:grid; grid-template-columns: 1.2fr 1fr; gap:48px; margin-top:48px;
+    align-items:end;
+  }
+  @media (max-width:900px){ .hero .row{grid-template-columns:1fr; gap:28px;} }
+  .lede{
+    font-family:"Newsreader", serif;
+    font-size: clamp(20px, 2.2vw, 26px);
+    line-height:1.4; max-width:38ch; font-weight:380;
+  }
+  .lede em{font-style:italic; color:var(--broth);}
+  .meta-block{
+    font-family:"JetBrains Mono", monospace; font-size:12px;
+    letter-spacing:.06em; text-transform:uppercase;
+    border-left:1.5px solid var(--ink); padding-left:18px;
+  }
+  .meta-block dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:6px 18px;}
+  .meta-block dt{color:var(--ink-soft);}
+  .meta-block dd{margin:0; color:var(--ink);}
+
+  /* Handwritten note */
+  .note{
+    font-family:"Caveat", cursive;
+    color:var(--broth-deep);
+    transform:rotate(-4deg);
+    line-height:1.05;
+    position:absolute;
+  }
+  .note.n1{
+    top:30px; right:30px; font-size:34px; max-width:280px;
+    transform:rotate(6deg);
+  }
+  .note.n1 .arr{display:block; transform:rotate(-30deg) translate(40px, 4px); font-size:28px;}
+  @media (max-width:900px){.note.n1{display:none;}}
+
+  /* Bowl illustration */
+  .bowl-wrap{
+    position:absolute; right:-40px; top:140px; width:520px; max-width:55vw;
+    pointer-events:none;
+    filter:drop-shadow(0 30px 30px rgba(79,20,16,.18));
+  }
+  .bowl-wrap svg{width:100%; height:auto; display:block;}
+  .steam{transform-origin:center bottom;}
+  .steam path{
+    stroke:var(--ink); stroke-width:1.4; fill:none; opacity:.55;
+    stroke-linecap:round;
+    animation: steam 4.5s ease-in-out infinite;
+  }
+  .steam path:nth-child(2){animation-delay:-1.2s; opacity:.4;}
+  .steam path:nth-child(3){animation-delay:-2.6s; opacity:.5;}
+  @keyframes steam{
+    0%,100%{transform: translateY(0) scaleX(1); opacity:.45;}
+    50%{transform: translateY(-12px) scaleX(1.05); opacity:.15;}
+  }
+  @media (max-width:900px){.bowl-wrap{position:relative; right:auto; top:auto; width:90%; margin:30px auto -10px;}}
+
+  /* ───── Marquee ───── */
+  .marq{
+    border-top:1.5px solid var(--ink); border-bottom:1.5px solid var(--ink);
+    background:var(--ink); color:var(--cream);
+    overflow:hidden; padding:14px 0;
+    font-family:"Fraunces", serif; font-style:italic; font-weight:300;
+    font-size:32px; letter-spacing:-.01em;
+  }
+  .marq-track{display:flex; gap:40px; white-space:nowrap; animation:scroll 40s linear infinite;}
+  .marq-track span{display:inline-flex; align-items:center; gap:40px;}
+  .marq-track .star{color:var(--turmeric); font-size:24px;}
+  @keyframes scroll{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+  /* ───── Section frame ───── */
+  section{ padding:80px 0; border-bottom:1.5px solid var(--ink); position:relative;}
+  .section-head{
+    display:grid; grid-template-columns: 180px 1fr; gap:40px; margin-bottom:48px;
+    align-items:start;
+  }
+  @media (max-width:720px){.section-head{grid-template-columns:1fr; gap:14px;}}
+  .section-head .num{
+    font-family:"JetBrains Mono", monospace; font-size:11px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--broth);
+    border-top:1.5px solid var(--broth); padding-top:8px;
+  }
+  .section-head h2{
+    font-family:"Fraunces", serif; font-weight:340;
+    font-size: clamp(40px, 6vw, 78px); line-height:.95; margin:0;
+    letter-spacing:-.025em;
+    font-variation-settings:"opsz" 144, "SOFT" 30;
+  }
+  .section-head h2 em{font-style:italic; color:var(--broth); font-weight:300;}
+
+  /* ───── Story ───── */
+  .story{ display:grid; grid-template-columns: 1fr 1fr; gap:60px; align-items:start;}
+  @media (max-width:900px){.story{grid-template-columns:1fr;}}
+  .story p{font-size:19px; line-height:1.6;}
+  .story p + p{margin-top:1em;}
+  .story .dropcap::first-letter{
+    font-family:"Fraunces", serif; font-style:italic;
+    float:left; font-size:78px; line-height:.85; padding:6px 10px 0 0;
+    color:var(--broth); font-weight:300;
+  }
+  .ledger{
+    background:var(--cream); border:1.5px solid var(--ink); padding:24px;
+    box-shadow: 6px 6px 0 var(--ink);
+    transform: rotate(.4deg);
+    position:relative;
+  }
+  .ledger::before{
+    content:"PAPA EDDY'S LEDGER"; position:absolute; top:-12px; left:18px;
+    background:var(--turmeric); color:var(--ink); padding:3px 10px;
+    font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.18em;
+    border:1.5px solid var(--ink);
+  }
+  .ledger ul{list-style:none; padding:8px 0 0; margin:0;}
+  .ledger li{
+    display:flex; justify-content:space-between; gap:14px;
+    padding:10px 0; border-bottom:1px dashed rgba(26,19,11,.35);
+    font-family:"JetBrains Mono", monospace; font-size:13px;
+  }
+  .ledger li:last-child{border-bottom:0;}
+  .ledger li b{font-weight:500; color:var(--broth);}
+  .ledger .head{
+    font-family:"Caveat", cursive; font-size:28px; color:var(--broth-deep);
+    line-height:1; margin-bottom:6px;
+  }
+
+  /* ───── Menu ───── */
+  .menu-grid{
+    display:grid; grid-template-columns: repeat(12, 1fr); gap:28px;
+  }
+  .dish{
+    grid-column: span 4;
+    background:var(--cream);
+    border:1.5px solid var(--ink);
+    padding:28px;
+    position:relative;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+  }
+  .dish:hover{transform:translate(-3px,-4px); box-shadow: 6px 8px 0 var(--ink);}
+  .dish .tag{
+    position:absolute; top:-10px; right:18px;
+    background:var(--broth); color:var(--cream); padding:4px 10px;
+    font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.18em;
+    text-transform:uppercase; border:1.5px solid var(--ink);
+  }
+  .dish .num{
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.2em;
+    color:var(--ink-soft); text-transform:uppercase;
+  }
+  .dish h3{
+    font-family:"Fraunces", serif; font-weight:380; font-size:34px;
+    line-height:1; margin:6px 0 4px; letter-spacing:-.02em;
+  }
+  .dish h3 em{font-style:italic; color:var(--broth); font-weight:300;}
+  .dish .id{
+    font-family:"Caveat", cursive; font-size:22px; color:var(--ink-soft);
+  }
+  .dish p{margin:14px 0 18px; font-size:15px; line-height:1.55;}
+  .dish .foot{
+    display:flex; justify-content:space-between; align-items:end;
+    border-top:1px dashed rgba(26,19,11,.35); padding-top:12px;
+  }
+  .dish .price{
+    font-family:"Fraunces", serif; font-size:30px; font-weight:340; line-height:1;
+  }
+  .dish .price s{color:var(--ink-soft); font-size:.6em; margin-right:8px;}
+  .dish .heat{font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.18em; color:var(--chili);}
+  .dish.hero-dish{
+    grid-column: span 8;
+    background: linear-gradient(180deg, var(--broth) 0%, var(--broth-deep) 100%);
+    color:var(--cream);
+    padding:36px;
+  }
+  .dish.hero-dish h3{font-size:64px; line-height:.92;}
+  .dish.hero-dish h3 em{color:var(--turmeric);}
+  .dish.hero-dish .num, .dish.hero-dish .id{color:rgba(250,244,223,.7);}
+  .dish.hero-dish p{font-size:17px; max-width:42ch;}
+  .dish.hero-dish .foot{border-color:rgba(250,244,223,.3);}
+  .dish.hero-dish .price{color:var(--turmeric);}
+
+  @media (max-width:900px){
+    .dish, .dish.hero-dish{grid-column: span 12;}
+    .dish.hero-dish h3{font-size:46px;}
+  }
+
+  /* Small batik motif divider */
+  .batik{
+    display:flex; gap:6px; opacity:.55; margin:14px 0 4px;
+  }
+  .batik svg{width:18px; height:18px;}
+
+  /* ───── Family / heritage ───── */
+  .family{
+    display:grid; grid-template-columns: 1fr 1fr 1fr; gap:36px;
+    align-items:start;
+  }
+  @media (max-width:900px){.family{grid-template-columns:1fr;}}
+  .polaroid{
+    background:var(--cream); padding:14px 14px 56px; border:1px solid rgba(26,19,11,.2);
+    box-shadow: var(--shadow);
+    position:relative;
+  }
+  .polaroid:nth-child(1){transform:rotate(-2.4deg);}
+  .polaroid:nth-child(2){transform:rotate(1.6deg) translateY(20px);}
+  .polaroid:nth-child(3){transform:rotate(-1deg) translateY(-6px);}
+  .polaroid .frame{
+    aspect-ratio: 4/5; background:var(--paper-3);
+    background-image:
+      radial-gradient(circle at 30% 30%, rgba(124,31,24,.25), transparent 50%),
+      radial-gradient(circle at 70% 70%, rgba(217,164,26,.3), transparent 55%),
+      linear-gradient(180deg, var(--paper-3), var(--paper-2));
+    position:relative; overflow:hidden;
+    border:1px solid rgba(26,19,11,.18);
+  }
+  .polaroid .caption{
+    font-family:"Caveat", cursive; font-size:22px; line-height:1;
+    color:var(--ink-soft);
+    position:absolute; left:18px; bottom:18px; right:18px;
+  }
+  .polaroid .caption small{
+    display:block; font-family:"JetBrains Mono",monospace; font-size:9px;
+    letter-spacing:.18em; color:var(--ink-soft); margin-top:6px; opacity:.7;
+  }
+  /* SVG illustrations inside polaroid frames */
+  .frame svg{position:absolute; inset:0; width:100%; height:100%;}
+
+  /* Pull quote */
+  .quote{
+    margin:60px auto 0; max-width:900px; text-align:center;
+  }
+  .quote blockquote{
+    font-family:"Fraunces", serif; font-style:italic; font-weight:300;
+    font-size: clamp(30px, 4vw, 52px); line-height:1.1; margin:0;
+    letter-spacing:-.02em; color:var(--ink);
+  }
+  .quote blockquote .mark{color:var(--broth); font-size:1.4em; vertical-align:-.15em;}
+  .quote cite{
+    display:block; margin-top:22px;
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.22em;
+    text-transform:uppercase; color:var(--ink-soft); font-style:normal;
+  }
+
+  /* ───── Visit ───── */
+  .visit{
+    display:grid; grid-template-columns: 1.1fr .9fr; gap:60px; align-items:start;
+  }
+  @media (max-width:900px){.visit{grid-template-columns:1fr;}}
+  .hours{
+    border:1.5px solid var(--ink); background:var(--cream);
+    padding:0;
+  }
+  .hours .row-h{
+    display:grid; grid-template-columns: 1fr auto; gap:14px;
+    padding:14px 22px; border-bottom:1px dashed rgba(26,19,11,.35);
+    font-family:"JetBrains Mono",monospace; font-size:13px; letter-spacing:.04em;
+    text-transform:uppercase;
+  }
+  .hours .row-h:last-child{border-bottom:0;}
+  .hours .row-h.today{background:var(--turmeric); color:var(--ink);}
+  .hours .row-h.closed{color:var(--ink-soft);}
+  .hours-head{
+    background:var(--ink); color:var(--cream); padding:14px 22px;
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.22em;
+    text-transform:uppercase; display:flex; justify-content:space-between;
+  }
+  .hours-head .now{color:var(--turmeric);}
+
+  .visit h3.where{
+    font-family:"Fraunces", serif; font-weight:340; font-size:46px; line-height:1;
+    margin:0 0 14px; letter-spacing:-.02em;
+  }
+  .visit h3.where em{font-style:italic; color:var(--broth);}
+  .addr{font-size:18px; line-height:1.5; max-width:36ch;}
+  .addr a{color:var(--broth); text-decoration:none; border-bottom:1px solid currentColor;}
+
+  .ticket{
+    margin-top:32px; border:1.5px solid var(--ink);
+    background:var(--cream); padding:18px 22px;
+    display:grid; grid-template-columns: 1fr auto; gap:18px; align-items:center;
+    position:relative; box-shadow: 5px 5px 0 var(--broth-deep);
+  }
+  .ticket::before, .ticket::after{
+    content:""; position:absolute; width:14px; height:14px; border-radius:50%;
+    background:var(--paper); border:1.5px solid var(--ink); top:50%; transform:translateY(-50%);
+  }
+  .ticket::before{left:-8px;}
+  .ticket::after{right:-8px;}
+  .ticket .lab{
+    font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--ink-soft);
+  }
+  .ticket .val{
+    font-family:"Fraunces", serif; font-size:22px; line-height:1.1;
+  }
+  .ticket .qr{
+    width:64px; height:64px; background:
+      conic-gradient(from 0deg at 30% 30%, var(--ink) 25%, transparent 0 50%, var(--ink) 0 75%, transparent 0),
+      conic-gradient(from 0deg at 70% 70%, var(--ink) 25%, transparent 0 50%, var(--ink) 0 75%, transparent 0),
+      var(--cream);
+    background-size: 8px 8px; border:1.5px solid var(--ink);
+  }
+
+  /* ───── Footer ───── */
+  footer{
+    padding:60px 0 40px;
+  }
+  .foot-grid{
+    display:grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap:32px;
+  }
+  @media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;}}
+  .foot-grid h4{
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.22em;
+    text-transform:uppercase; color:var(--ink-soft); margin:0 0 14px;
+  }
+  .foot-grid ul{list-style:none; padding:0; margin:0;}
+  .foot-grid li{padding:4px 0; font-size:15px;}
+  .foot-grid a{color:var(--ink); text-decoration:none;}
+  .foot-grid a:hover{color:var(--broth);}
+  .signoff{
+    display:flex; justify-content:space-between; align-items:end;
+    border-top:1.5px solid var(--ink); margin-top:48px; padding-top:18px;
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.18em;
+    text-transform:uppercase;
+  }
+  .stamp{
+    display:inline-block; border:2px solid var(--broth); color:var(--broth);
+    padding:8px 14px; font-family:"JetBrains Mono",monospace; font-size:11px;
+    letter-spacing:.22em; text-transform:uppercase; transform: rotate(-4deg);
+    border-radius:4px; opacity:.85;
+  }
+
+  .reveal{opacity:0; transform: translateY(20px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1);}
+  .reveal.in{opacity:1; transform:none;}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- Top bar -->
+  <header class="top">
+    <div class="lockup">
+      <span class="dot"></span>
+      <strong>Gajahmada</strong>
+      <span style="color:var(--ink-soft)">Mie Ayam &amp; Pangsit · Est. 1987</span>
+    </div>
+    <nav>
+      <a href="#story">Cerita</a>
+      <a href="#menu">Menu</a>
+      <a href="#family">Keluarga</a>
+      <a href="#visit">Mampir</a>
+    </nav>
+    <div class="meta">
+      <span class="pill live">Buka — Selasa</span>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" style="border-bottom-style:dashed;">
+    <div class="kicker">
+      <span>★ Warung Keluarga sejak 1987</span>
+      <span>Jakarta · Bandung · Yogyakarta</span>
+    </div>
+
+    <h1>
+      Mie Ayam<br>
+      <span class="ital">Pangsit.</span>
+      <span class="small">— bukan resep rahasia. cuma resep keluarga.</span>
+    </h1>
+
+    <div class="row">
+      <p class="lede reveal">
+        Tiga puluh sembilan tahun, satu kuali kaldu, dan satu keluarga yang masih ribut soal
+        <em>berapa sendok kecap</em> yang pas. Semangkok mie ayam Gajahmada
+        adalah hari yang baik — diramu pelan, disajikan panas,
+        dan dimakan sambil ngobrol sama yang punya warung.
+      </p>
+
+      <div class="meta-block reveal">
+        <dl>
+          <dt>Sejak</dt><dd>17 · 04 · 1987</dd>
+          <dt>Pendiri</dt><dd>Eddy &amp; Linda Tanjaya</dd>
+          <dt>Kaldu</dt><dd>Direbus 9 jam, tiap pagi</dd>
+          <dt>Mie</dt><dd>Dibuat sendiri, tiap subuh</dd>
+          <dt>Cabang</dt><dd>3 (semua dijaga anak / mantu)</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- floating note -->
+    <div class="note n1">
+      coba pesan <u>extra pangsit goreng</u> —
+      <span class="arr">↘</span>
+      itu yang bikin mama nangis pertama kali
+    </div>
+
+    <!-- Bowl illustration -->
+    <div class="bowl-wrap" aria-hidden="true">
+      <svg viewBox="0 0 520 520">
+        <!-- steam -->
+        <g class="steam" transform="translate(0,-10)">
+          <path d="M200 90 C 180 60, 220 50, 200 20 C 180 -10, 220 -20, 210 -50"/>
+          <path d="M260 80 C 240 50, 280 40, 260 10 C 240 -20, 280 -30, 270 -60"/>
+          <path d="M320 100 C 300 70, 340 60, 320 30 C 300 0, 340 -10, 330 -40"/>
+        </g>
+        <!-- bowl outer -->
+        <ellipse cx="260" cy="280" rx="220" ry="38" fill="#1A130B" opacity=".18"/>
+        <path d="M40 250 Q 260 130 480 250 L 460 410 Q 260 470 60 410 Z"
+              fill="#FAF4DF" stroke="#1A130B" stroke-width="3"/>
+        <!-- bowl pattern -->
+        <g stroke="#7C1F18" stroke-width="3" fill="none">
+          <path d="M70 360 Q 260 410 450 360"/>
+          <circle cx="120" cy="380" r="6" fill="#7C1F18"/>
+          <circle cx="200" cy="395" r="6" fill="#7C1F18"/>
+          <circle cx="320" cy="395" r="6" fill="#7C1F18"/>
+          <circle cx="400" cy="380" r="6" fill="#7C1F18"/>
+        </g>
+        <!-- broth -->
+        <ellipse cx="260" cy="252" rx="210" ry="32" fill="#D9A41A"/>
+        <ellipse cx="260" cy="248" rx="210" ry="30" fill="#E8B83A"/>
+        <!-- noodles -->
+        <g stroke="#F2E7CE" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".95">
+          <path d="M120 240 C 160 220, 200 270, 240 240 S 320 220, 360 250 S 420 230, 450 245"/>
+          <path d="M100 250 C 150 240, 190 280, 240 250 S 320 240, 370 260 S 420 250, 460 255"/>
+          <path d="M130 235 C 180 215, 220 260, 270 235 S 350 215, 400 240"/>
+          <path d="M150 245 Q 260 215, 380 245"/>
+          <path d="M110 245 Q 260 225, 410 250"/>
+        </g>
+        <!-- chicken topping -->
+        <g>
+          <path d="M210 230 Q 230 215, 260 222 Q 285 230, 280 245 Q 250 252, 220 248 Z"
+                fill="#7C1F18" stroke="#4F1410" stroke-width="2"/>
+          <path d="M220 232 Q 240 220, 268 226" stroke="#D9A41A" stroke-width="1.5" fill="none" opacity=".7"/>
+        </g>
+        <!-- scallions -->
+        <g fill="#3A6B2C">
+          <ellipse cx="180" cy="240" rx="6" ry="2" transform="rotate(20 180 240)"/>
+          <ellipse cx="300" cy="235" rx="6" ry="2" transform="rotate(-15 300 235)"/>
+          <ellipse cx="340" cy="248" rx="5" ry="2" transform="rotate(40 340 248)"/>
+          <ellipse cx="160" cy="255" rx="5" ry="2" transform="rotate(-30 160 255)"/>
+          <ellipse cx="380" cy="240" rx="6" ry="2" transform="rotate(10 380 240)"/>
+          <ellipse cx="240" cy="252" rx="5" ry="2" transform="rotate(60 240 252)"/>
+        </g>
+        <!-- pangsit (wonton, fried) -->
+        <g>
+          <path d="M340 200 L 380 195 L 395 215 L 380 235 L 350 232 L 335 220 Z"
+                fill="#D9A41A" stroke="#4F1410" stroke-width="2"/>
+          <path d="M345 208 L 388 205 M 348 222 L 384 220" stroke="#7C1F18" stroke-width="1" opacity=".5"/>
+        </g>
+        <!-- chopsticks -->
+        <g stroke="#4F1410" stroke-width="6" stroke-linecap="round">
+          <line x1="430" y1="150" x2="290" y2="240"/>
+          <line x1="445" y1="160" x2="305" y2="252"/>
+        </g>
+        <g fill="#7C1F18">
+          <rect x="425" y="142" width="22" height="8" rx="2" transform="rotate(-32 436 146)"/>
+          <rect x="440" y="152" width="22" height="8" rx="2" transform="rotate(-32 451 156)"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+</div>
+
+<!-- Marquee -->
+<div class="marq" aria-hidden="true">
+  <div class="marq-track">
+    <span>Mie Ayam Spesial <span class="star">✦</span> Pangsit Goreng <span class="star">✦</span> Bakso Sapi <span class="star">✦</span> Pangsit Rebus <span class="star">✦</span> Es Jeruk Kunci <span class="star">✦</span> Kerupuk Pangsit <span class="star">✦</span> Sambal Cuk! <span class="star">✦</span> </span>
+    <span>Mie Ayam Spesial <span class="star">✦</span> Pangsit Goreng <span class="star">✦</span> Bakso Sapi <span class="star">✦</span> Pangsit Rebus <span class="star">✦</span> Es Jeruk Kunci <span class="star">✦</span> Kerupuk Pangsit <span class="star">✦</span> Sambal Cuk! <span class="star">✦</span> </span>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- Story -->
+  <section id="story">
+    <div class="section-head reveal">
+      <div class="num">01 — Cerita</div>
+      <h2>Awalnya cuma <em>gerobak biru</em> di depan rumah.</h2>
+    </div>
+
+    <div class="story">
+      <div class="reveal">
+        <p class="dropcap">Tahun 1987, Eddy Tanjaya pulang kerja jam tujuh malam dan menemukan istrinya, Linda, sedang menumis bawang putih untuk yang kelima kalinya hari itu. "Biar gak kebuang," kata Linda sambil menunjuk kaldu ayam yang sudah mendidih dari pagi. Malam itu mereka jualan mie ayam pertama kali — sepuluh mangkok, habis dalam empat puluh lima menit.</p>
+        <p>Sampai sekarang, kaldu masih direbus dari subuh. Mie masih digiling tangan oleh Pak Yanto, yang dulu jadi murid Eddy waktu masih jualan pakai gerobak. Pangsitnya — yang katanya jadi penyebab antrian — masih dibungkus satu-satu sama Tante Mei, anak kedua, yang sebetulnya seorang arsitek tapi pulang ke warung tiap akhir minggu.</p>
+        <p>Kami bukan restoran besar. Kami warung yang tumbuh pelan, satu generasi, dua generasi, tiga generasi — dan masih sering ribut soal seberapa banyak <em>kecap manis</em> yang masuk kuah.</p>
+      </div>
+
+      <aside class="ledger reveal">
+        <div class="head">resep, masih dari buku tulis Papa</div>
+        <ul>
+          <li><span>Kaldu ayam kampung, direbus</span><b>9 jam</b></li>
+          <li><span>Bawang putih goreng (per panci)</span><b>2 ons</b></li>
+          <li><span>Kecap manis cap Bango</span><b>4 sendok</b></li>
+          <li><span>Daun bawang segar (pagi itu juga)</span><b>50 gram</b></li>
+          <li><span>Pangsit dilipat tangan, isi ayam cincang</span><b>± 200/hari</b></li>
+          <li><span>Rahasia Mama (jangan ditanya)</span><b>1 sendok</b></li>
+          <li><span>Cinta — kata Papa, ini wajib</span><b>secukupnya</b></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu">
+    <div class="section-head reveal">
+      <div class="num">02 — Menu Andalan</div>
+      <h2>Tujuh mangkok yang bikin kami <em>masih buka</em>.</h2>
+    </div>
+
+    <div class="menu-grid">
+      <!-- Hero dish -->
+      <article class="dish hero-dish reveal">
+        <span class="tag">Paling Dicari</span>
+        <div class="num">№ 01 — Sejak Hari Pertama</div>
+        <h3>Mie Ayam <em>Spesial</em> Gajahmada</h3>
+        <div class="id" style="color:rgba(250,244,223,.7)">"Yang bikin Mama nangis."</div>
+        <div class="batik" aria-hidden="true">
+          <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3" fill="none" stroke="#D9A41A" stroke-width="1.4"/><circle cx="10" cy="10" r="7" fill="none" stroke="#D9A41A" stroke-width="1"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M2 10 Q 10 2, 18 10 Q 10 18, 2 10 Z" fill="none" stroke="#D9A41A" stroke-width="1.2"/></svg>
+          <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3" fill="none" stroke="#D9A41A" stroke-width="1.4"/><circle cx="10" cy="10" r="7" fill="none" stroke="#D9A41A" stroke-width="1"/></svg>
+        </div>
+        <p>Mie kuning tipis hasil gilingan tangan, ayam cincang manis-gurih dengan jamur kuping, taburan bawang putih goreng & daun bawang. Disajikan dengan kuah kaldu jernih (terpisah, gaya Bandung) dan dua pangsit goreng renyah di sisi mangkok.</p>
+        <div class="foot">
+          <span class="price">Rp 38.000</span>
+          <span class="heat" style="color:var(--turmeric)">★★★★★ — sinyal: keluarga</span>
+        </div>
+      </article>
+
+      <article class="dish reveal">
+        <div class="num">№ 02</div>
+        <h3>Mie Ayam <em>Pangsit</em> Komplit</h3>
+        <div class="id">"Komplit beneran."</div>
+        <p>Mie ayam spesial + 4 pangsit rebus + 4 pangsit goreng + 3 bakso sapi. Untuk yang lapar, atau yang mau berbagi (tapi biasanya tidak).</p>
+        <div class="foot">
+          <span class="price">Rp 55.000</span>
+          <span class="heat">★★★ pedas — opsional</span>
+        </div>
+      </article>
+
+      <article class="dish reveal">
+        <div class="num">№ 03</div>
+        <h3>Pangsit Goreng <em>Renyah</em></h3>
+        <div class="id">"Per 6 biji. Jangan diam-diam."</div>
+        <p>Kulit pangsit tipis dilipat tangan, diisi ayam cincang & udang, digoreng dadakan. Disajikan dengan saus asam manis racikan rumah.</p>
+        <div class="foot">
+          <span class="price">Rp 22.000</span>
+          <span class="heat">— takeaway favourite</span>
+        </div>
+      </article>
+
+      <article class="dish reveal">
+        <div class="num">№ 04</div>
+        <h3>Mie Ayam <em>Bakso</em></h3>
+        <div class="id">"Klasik. Tidak perlu drama."</div>
+        <p>Mie ayam dengan tambahan 4 bakso sapi urat, dibuat sendiri tiap pagi oleh Om Hendra, adik bungsu Eddy.</p>
+        <div class="foot">
+          <span class="price">Rp 42.000</span>
+          <span class="heat">★★ — sambal di meja</span>
+        </div>
+      </article>
+
+      <article class="dish reveal">
+        <div class="num">№ 05</div>
+        <h3>Pangsit <em>Rebus</em> Kuah</h3>
+        <div class="id">"Untuk pagi yang dingin."</div>
+        <p>6 pangsit rebus dalam kuah kaldu jernih, taburan seledri & bawang goreng. Hangat, ringan, gurih — favorit Tante Mei.</p>
+        <div class="foot">
+          <span class="price">Rp 28.000</span>
+          <span class="heat">— gluten-aware available</span>
+        </div>
+      </article>
+
+      <article class="dish reveal">
+        <div class="num">№ 06</div>
+        <h3>Bakso <em>Urat</em> Spesial</h3>
+        <div class="id">"Resep Om Hendra."</div>
+        <p>Bakso sapi urat besar (2 biji) + bakso halus (4 biji), kuah kaldu, mie kuning, tauge, seledri, bawang goreng. Pakai sambal sendiri.</p>
+        <div class="foot">
+          <span class="price">Rp 36.000</span>
+          <span class="heat">★★★ pedas — bisa request</span>
+        </div>
+      </article>
+
+      <article class="dish reveal">
+        <div class="num">№ 07</div>
+        <h3>Es Jeruk <em>Kunci</em> Linda</h3>
+        <div class="id">"Mama bilang: ini wajib."</div>
+        <p>Jeruk peras segar dengan sirup gula aren racikan rumah, sedikit garam. Penyeimbang rasa setelah makan mie ayam panas.</p>
+        <div class="foot">
+          <span class="price">Rp 14.000</span>
+          <span class="heat">— manis-asam-segar</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Family -->
+  <section id="family">
+    <div class="section-head reveal">
+      <div class="num">03 — Keluarga</div>
+      <h2>Tiga generasi <em>menjaga satu kuali</em>.</h2>
+    </div>
+
+    <div class="family">
+      <div class="polaroid reveal">
+        <div class="frame">
+          <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice">
+            <rect width="200" height="250" fill="#E1D3AE"/>
+            <!-- gerobak silhouette -->
+            <rect x="30" y="120" width="140" height="60" fill="#7C1F18" stroke="#1A130B" stroke-width="2"/>
+            <rect x="40" y="100" width="120" height="20" fill="#4F1410" stroke="#1A130B" stroke-width="2"/>
+            <text x="100" y="115" text-anchor="middle" font-family="Fraunces" font-size="10" fill="#D9A41A" font-style="italic">MIE AYAM</text>
+            <circle cx="55" cy="200" r="18" fill="#1A130B"/>
+            <circle cx="55" cy="200" r="8" fill="#E1D3AE"/>
+            <circle cx="145" cy="200" r="18" fill="#1A130B"/>
+            <circle cx="145" cy="200" r="8" fill="#E1D3AE"/>
+            <!-- person -->
+            <circle cx="100" cy="80" r="14" fill="#1A130B"/>
+            <rect x="86" y="92" width="28" height="36" fill="#FAF4DF" stroke="#1A130B" stroke-width="1.5"/>
+            <!-- steam -->
+            <path d="M70 95 Q 65 80, 70 70 Q 75 60, 70 50" stroke="#1A130B" stroke-width="1.2" fill="none" opacity=".5"/>
+          </svg>
+        </div>
+        <div class="caption">
+          Eddy, gerobak pertama
+          <small>JL. KETAPANG · 1987</small>
+        </div>
+      </div>
+
+      <div class="polaroid reveal">
+        <div class="frame">
+          <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice">
+            <rect width="200" height="250" fill="#E1D3AE"/>
+            <!-- bowl with hands -->
+            <ellipse cx="100" cy="180" rx="65" ry="14" fill="#1A130B" opacity=".2"/>
+            <path d="M40 160 Q 100 110, 160 160 L 150 200 Q 100 220, 50 200 Z" fill="#FAF4DF" stroke="#1A130B" stroke-width="2"/>
+            <ellipse cx="100" cy="160" rx="58" ry="10" fill="#D9A41A"/>
+            <!-- hands -->
+            <path d="M20 160 Q 35 150, 50 160 L 50 175 Q 35 178, 20 175 Z" fill="#7C1F18" stroke="#1A130B" stroke-width="1.5"/>
+            <path d="M180 160 Q 165 150, 150 160 L 150 175 Q 165 178, 180 175 Z" fill="#7C1F18" stroke="#1A130B" stroke-width="1.5"/>
+            <!-- noodles -->
+            <path d="M60 155 Q 100 130, 140 155" stroke="#FAF4DF" stroke-width="1.5" fill="none"/>
+            <path d="M70 150 Q 100 125, 130 150" stroke="#FAF4DF" stroke-width="1.5" fill="none"/>
+            <!-- steam -->
+            <path d="M85 110 Q 80 95, 85 80" stroke="#1A130B" stroke-width="1.2" fill="none" opacity=".5"/>
+            <path d="M115 110 Q 120 95, 115 80" stroke="#1A130B" stroke-width="1.2" fill="none" opacity=".5"/>
+          </svg>
+        </div>
+        <div class="caption">
+          Linda, kuah pagi pertama
+          <small>DAPUR BELAKANG · 1991</small>
+        </div>
+      </div>
+
+      <div class="polaroid reveal">
+        <div class="frame">
+          <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice">
+            <rect width="200" height="250" fill="#E1D3AE"/>
+            <!-- pangsit folding scene - hands -->
+            <rect x="20" y="140" width="160" height="80" fill="#FAF4DF" stroke="#1A130B" stroke-width="1.5"/>
+            <!-- pangsits -->
+            <g fill="#D9A41A" stroke="#1A130B" stroke-width="1.2">
+              <path d="M40 160 L 60 156 L 68 168 L 60 180 L 44 178 L 36 170 Z"/>
+              <path d="M80 158 L 100 154 L 108 166 L 100 178 L 84 176 L 76 168 Z"/>
+              <path d="M120 162 L 140 158 L 148 170 L 140 182 L 124 180 L 116 172 Z"/>
+              <path d="M58 195 L 78 191 L 86 203 L 78 215 L 62 213 L 54 205 Z"/>
+              <path d="M100 198 L 120 194 L 128 206 L 120 218 L 104 216 L 96 208 Z"/>
+            </g>
+            <!-- hand -->
+            <path d="M100 60 Q 130 70, 140 110 Q 145 130, 130 140 L 110 138 Q 100 120, 95 100 Z"
+                  fill="#7C1F18" stroke="#1A130B" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="caption">
+          Mei, melipat ke-200 hari ini
+          <small>SETIAP MINGGU · 2026</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote reveal">
+      <blockquote>
+        <span class="mark">“</span>Kalau hari ini kuahnya kurang enak,
+        besok kami buka lagi <em>jam enam pagi</em> untuk perbaiki.<span class="mark">”</span>
+      </blockquote>
+      <cite>— Eddy Tanjaya · Pendiri · 1987 — sekarang</cite>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section id="visit">
+    <div class="section-head reveal">
+      <div class="num">04 — Mampir</div>
+      <h2>Datang lapar. Pulang <em>kenyang &amp; ngantuk.</em></h2>
+    </div>
+
+    <div class="visit">
+      <div class="reveal">
+        <h3 class="where">Cabang <em>Pusat</em><br/>— Jl. Ketapang No. 14</h3>
+        <p class="addr">
+          Tanah Abang, Jakarta Pusat 10160 ·
+          <a href="#">lihat di peta ↗</a><br/>
+          Telepon · <a href="#">021 · 384 · 1987</a><br/>
+          WhatsApp pesan antar · <a href="#">+62 812 8719 8700</a>
+        </p>
+
+        <div class="ticket">
+          <div>
+            <div class="lab">Reservasi rombongan (≥ 8 orang)</div>
+            <div class="val">Pesan H-1 · konfirmasi via WA</div>
+          </div>
+          <div class="qr" aria-hidden="true"></div>
+        </div>
+
+        <p style="margin-top:24px; font-size:14px; color:var(--ink-soft); max-width:42ch;">
+          Kami juga ada di <b>Bandung</b> (Jl. Riau, dekat lapangan Gasibu) dan <b>Yogyakarta</b> (Jl. Kaliurang KM 5.6). Cabang dijaga sama anak &amp; mantu — resepnya sama, kuahnya sama, kecapnya sama.
+        </p>
+      </div>
+
+      <div class="hours reveal" id="hours">
+        <div class="hours-head">
+          <span>Jam Buka</span>
+          <span class="now">Sekarang · <span id="clock">--:--</span></span>
+        </div>
+        <div class="row-h" data-day="0"><span>Minggu</span><span>07.00 — 14.00</span></div>
+        <div class="row-h" data-day="1" ><span>Senin</span><span class="closed">— Tutup —</span></div>
+        <div class="row-h today" data-day="2"><span>Selasa <em style="font-style:normal; opacity:.7;">— hari ini</em></span><span>06.30 — 21.00</span></div>
+        <div class="row-h" data-day="3"><span>Rabu</span><span>06.30 — 21.00</span></div>
+        <div class="row-h" data-day="4"><span>Kamis</span><span>06.30 — 21.00</span></div>
+        <div class="row-h" data-day="5"><span>Jumat</span><span>06.30 — 22.00</span></div>
+        <div class="row-h" data-day="6"><span>Sabtu</span><span>06.30 — 22.00</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <h4>Gajahmada</h4>
+        <p style="font-family:'Fraunces',serif; font-style:italic; font-size:28px; line-height:1.05; max-width:22ch; margin:0; color:var(--ink);">
+          Mie ayam pangsit, dimasak pelan oleh keluarga yang sama sejak 1987.
+        </p>
+      </div>
+      <div>
+        <h4>Cabang</h4>
+        <ul>
+          <li><a href="#">Jakarta — Ketapang</a></li>
+          <li><a href="#">Bandung — Riau</a></li>
+          <li><a href="#">Yogyakarta — Kaliurang</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Pesan Antar</h4>
+        <ul>
+          <li><a href="#">GoFood</a></li>
+          <li><a href="#">GrabFood</a></li>
+          <li><a href="#">ShopeeFood</a></li>
+          <li><a href="#">WhatsApp langsung</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Cerita lain</h4>
+        <ul>
+          <li><a href="#">Instagram @gajahmada.mieayam</a></li>
+          <li><a href="#">Resep keluarga (newsletter)</a></li>
+          <li><a href="#">Karir &amp; magang dapur</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="signoff">
+      <span>© 1987 — 2026 · Keluarga Tanjaya</span>
+      <span class="stamp">Disajikan dengan cinta · No. 47</span>
+      <span>Dibuat di Jakarta · pakai kuah panas</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Stagger hero reveal
+  setTimeout(()=>document.querySelectorAll('.hero .reveal').forEach((el,i)=>{
+    setTimeout(()=>el.classList.add('in'), i*180);
+  }), 120);
+
+  // Live clock + today highlight (Asia/Jakarta)
+  function tick(){
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2,'0');
+    const mm = String(now.getMinutes()).padStart(2,'0');
+    const c = document.getElementById('clock'); if(c) c.textContent = hh+':'+mm;
+
+    // re-highlight today
+    const day = now.getDay();
+    document.querySelectorAll('.row-h').forEach(r=>{
+      r.classList.toggle('today', Number(r.dataset.day)===day);
+    });
+  }
+  tick(); setInterval(tick, 30000);
+</script>
+</body>
+</html>
